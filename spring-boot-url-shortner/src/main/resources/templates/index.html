@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Home</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-tag">Free · Fast · Reliable</div>
+        <h1 class="hero-headline">Shorten links.<br>Share smarter.</h1>
+        <p class="hero-sub">A simple URL shortener service. Create short, easy-to-share links in seconds.</p>
+
+        <!-- URL FORM -->
+        <form class="url-form" th:action="@{/shorten}" method="post">
+            <input class="url-input" type="url" name="originalUrl" placeholder="https://your-long-url.com/goes-here" required />
+            <button class="url-btn" type="submit">Shorten →</button>
+        </form>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+        <div class="stat-item">
+            <span class="stat-num">12k+</span>
+            <span class="stat-label">Links created</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num">98%</span>
+            <span class="stat-label">Uptime</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num">&lt;1ms</span>
+            <span class="stat-label">Avg redirect</span>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

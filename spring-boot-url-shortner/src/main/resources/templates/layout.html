@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+
+    <!-- Custom styles -->
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="site-nav">
+    <div class="nav-inner">
+        <a class="nav-brand" th:href="@{/}">URL Shortener</a>
+
+        <ul class="nav-links left">
+            <li><a href="#">My URLs</a></li>
+            <li><a href="#">Admin Dashboard</a></li>
+        </ul>
+
+        <ul class="nav-links right">
+            <li><a href="#">Login</a></li>
+            <li><a href="#" class="nav-register">Register</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- PAGE CONTENT (filled by child pages like index.html, about.html) -->
+<main class="page-main">
+    <div layout:fragment="content">
+        <!-- Child page content goes here -->
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="footer-inner">
+        <span class="footer-brand">URL Shortener</span>
+        <span class="footer-copy">© 2024 · Built with Spring Boot</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
