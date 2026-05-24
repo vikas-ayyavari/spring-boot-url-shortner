@@ -17,25 +17,41 @@
 
         <!-- URL FORM -->
         <form class="url-form" th:action="@{/shorten}" method="post">
-            <input class="url-input" type="url" name="originalUrl" placeholder="https://your-long-url.com/goes-here" required />
+            <input class="url-input" type="url" name="originalURL" placeholder="https://your-long-url.com/goes-here" required />
             <button class="url-btn" type="submit">Shorten →</button>
         </form>
     </div>
 
-    <!-- STATS -->
-    <div class="stats-row">
-        <div class="stat-item">
-            <span class="stat-num">12k+</span>
-            <span class="stat-label">Links created</span>
-        </div>
-        <div class="stat-item">
-            <span class="stat-num">98%</span>
-            <span class="stat-label">Uptime</span>
-        </div>
-        <div class="stat-item">
-            <span class="stat-num">&lt;1ms</span>
-            <span class="stat-label">Avg redirect</span>
-        </div>
+
+    <h2 class="mt-5">Public Shortened URLs</h2>
+    <div th:if="${shortUrls.isEmpty()}" class="alert alert-info">
+        No public URLs have been created yet.
+    </div>
+    <div th:unless="${shortUrls.isEmpty()}" class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead>
+            <tr>
+                <th>Short URL</th>
+                <th>Original URL</th>
+                <th>Created By</th>
+                <th>Created</th>
+                <th>Expires</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="url : ${shortUrls}">
+                <td>
+                    <a th:href="@{/s/{key}(key=${url.shortKey})}" th:text="${baseUrl + '/s/' + url.shortKey}" target="_blank"></a>
+                </td>
+                <td>
+                    <a th:href="${url.originalURL}" th:text="${#strings.abbreviate(url.originalURL, 50)}" target="_blank"></a>
+                </td>
+                <td th:text="${url.createdBy != null ? url.createdBy.name : 'Guest'}"></td>
+                <td th:text="${#temporals.format(url.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
+                <td th:text="${url.expiresAt != null ? #temporals.format(url.expiresAt, 'yyyy-MM-dd HH:mm') : 'Never'}"></td>
+            </tr>
+            </tbody>
+        </table>
     </div>
 
 </div>
