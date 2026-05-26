@@ -18,7 +18,7 @@ public class ShortUrl {
     @Column(name = "original_url",nullable = false)
     private String originalURL;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "created_by")
     private User createdBy;
 
